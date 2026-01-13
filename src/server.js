@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import { Contato } from './models/Contato.js';
+
 
 // IMPORTAR MODELS AQUI
 import './models/Produto.js';
@@ -54,7 +56,7 @@ app.get('/produtos', async (req, res) => {
             size: produtos.length,
             data: produtos,
         });
-    } catch (error) {
+    } catch (err) {
         console.error(err);
 
         // erros de validação do Sequelize
